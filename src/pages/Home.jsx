@@ -6,9 +6,8 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 // Import your local images
 import homeicon from "../assets/man.jpg";
 import WomenImg from "../assets/cardwomen.jpg";
-// No import needed, just use the public path directly
+// Kids image in public folder, no import needed
 const KidsImg = "/images/Kids.jpg";
-
 import MenImg from "../assets/Mens.jpg";
 import Fancy from "../assets/Fancy.jpg";
 
@@ -88,7 +87,12 @@ export default function Home() {
       <section className="max-w-7xl mx-auto py-16 px-6">
         <h2 className="text-3xl font-bold mb-8 text-center">Shop by Category</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {[{ name: "Kids", image: KidsImg }, { name: "Women", image: WomenImg }, { name: "Men", image: MenImg }, { name: "Fancy", image: Fancy }].map((c, i) => (
+          {[
+            { name: "Kids", image: KidsImg },
+            { name: "Women", image: WomenImg },
+            { name: "Men", image: MenImg },
+            { name: "Fancy", image: Fancy },
+          ].map((c, i) => (
             <div key={i} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition cursor-pointer" onClick={() => navigate(`/${c.name.toLowerCase()}`)}>
               <img src={c.image} alt={c.name} className="w-full h-64 object-cover" />
               <div className="p-4 text-center font-semibold">{c.name}</div>
@@ -142,8 +146,6 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white mt-10">
-       
-
         {/* Main Links */}
         <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
           <div>
@@ -196,5 +198,5 @@ export default function Home() {
         </div>
       </footer>
     </div>
-  );
+);
 }
