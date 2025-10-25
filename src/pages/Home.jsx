@@ -6,7 +6,9 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 // Import your local images
 import homeicon from "../assets/man.jpg";
 import WomenImg from "../assets/cardwomen.jpg";
-import KidsImg from "../assets/Kids.jpg";
+// No import needed, just use the public path directly
+const KidsImg = "/images/Kids.jpg";
+
 import MenImg from "../assets/Mens.jpg";
 import Fancy from "../assets/Fancy.jpg";
 
