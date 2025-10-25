@@ -1,13 +1,11 @@
-// src/Home.jsx
+// src/pages/Home.jsx
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
-// Import your local images
+// Local images from src/assets
 import homeicon from "../assets/man.jpg";
 import WomenImg from "../assets/cardwomen.jpg";
-// Kids image in public folder, no import needed
-const KidsImg = "/images/Kids.jpg";
 import MenImg from "../assets/Mens.jpg";
 import Fancy from "../assets/Fancy.jpg";
 
@@ -30,6 +28,9 @@ import image12 from "../assets/pr12.jpg";
 import image13 from "../assets/pr13.jpg";
 import image14 from "../assets/pr14.jpg";
 import image15 from "../assets/pr15.jpg";
+
+// ✅ Use public folder for Kids image
+const KidsImg = "/images/Kids.jpg";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -67,7 +68,7 @@ export default function Home() {
 
   return (
     <div className="pt-24 bg-gray-50 overflow-x-hidden">
-      {/* Hero */}
+      {/* Hero Section */}
       <section className="flex flex-col md:flex-row items-center justify-between px-10 md:px-24 py-20 bg-white">
         <div className="text-left max-w-lg space-y-6">
           <h1 className="text-5xl md:text-6xl font-bold leading-snug">
@@ -87,12 +88,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto py-16 px-6">
         <h2 className="text-3xl font-bold mb-8 text-center">Shop by Category</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {[
-            { name: "Kids", image: KidsImg },
-            { name: "Women", image: WomenImg },
-            { name: "Men", image: MenImg },
-            { name: "Fancy", image: Fancy },
-          ].map((c, i) => (
+          {[{ name: "Kids", image: KidsImg }, { name: "Women", image: WomenImg }, { name: "Men", image: MenImg }, { name: "Fancy", image: Fancy }].map((c, i) => (
             <div key={i} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition cursor-pointer" onClick={() => navigate(`/${c.name.toLowerCase()}`)}>
               <img src={c.image} alt={c.name} className="w-full h-64 object-cover" />
               <div className="p-4 text-center font-semibold">{c.name}</div>
@@ -101,7 +97,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Recommended */}
+      {/* Recommended Products */}
       <section className="max-w-7xl mx-auto py-16 px-6">
         <h2 className="text-3xl font-bold mb-8 text-center">Recommended for You</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
@@ -123,7 +119,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Slider */}
+      {/* Slider Section */}
       <section className="relative w-full h-96 mb-16">
         {slides.map((slide, idx) => (
           <div key={slide.id} className={`absolute inset-0 transition-opacity duration-700 ${idx === current ? "opacity-100" : "opacity-0"}`}>
@@ -146,7 +142,6 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white mt-10">
-        {/* Main Links */}
         <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
           <div>
             <h3 className="font-bold mb-4">Get to Know Us</h3>
@@ -191,12 +186,10 @@ export default function Home() {
             </ul>
           </div>
         </div>
-
-        {/* Bottom Copyright */}
         <div className="text-center text-sm bg-gray-800 py-4">
           &copy; 2025 salman@All rights reserved.
         </div>
       </footer>
     </div>
-);
+  );
 }
